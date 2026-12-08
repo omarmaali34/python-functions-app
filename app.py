@@ -6,7 +6,7 @@ import time
 from functools import lru_cache
 import streamlit as st
 
-st.set_page_config(page_title="مشروع جامعي - BUC | تطبيق دوال بايثون", layout="wide")
+st.set_page_config(page_title="BUC University Project | Python Functions App", layout="wide")
 
 
 def apply_theme(theme_mode):
@@ -97,20 +97,20 @@ def apply_theme(theme_mode):
 def run_splash_screen():
     placeholder = st.empty()
     steps = [
-        (15, "جاري الاتصال بخادم BUC..."),
-        (40, "جاري تحميل واجهة المشروع الجامعي..."),
-        (70, "جاري تجهيز دوال بايثون والرسوم البيانية..."),
-        (95, "جاري تهيئة المتجر وحاسبة الخصومات..."),
-        (100, "اكتمل التحميل — جاري الدخول..."),
+        (15, "Connecting to BUC server..."),
+        (40, "Loading university project interface..."),
+        (70, "Preparing Python functions and math charts..."),
+        (95, "Initializing store and discount calculator..."),
+        (100, "Loading complete — entering app..."),
     ]
 
     with placeholder.container():
         st.markdown("<br><br>", unsafe_allow_html=True)
         _, center, _ = st.columns([1, 2.2, 1])
         with center:
-            st.caption("جامعة بدر في القاهرة (BUC) • كلية الهندسة والتكنولوجيا")
-            st.markdown("## تطبيق دوال بايثون — مشروع جامعي")
-            st.markdown("### مرحباً بك، جاري تحضير بيئة العمل...")
+            st.caption("Badr University in Cairo (BUC) • Faculty of Engineering and Technology")
+            st.markdown("## Python Functions App — University Project")
+            st.markdown("### Welcome, preparing workspace...")
             progress_bar = st.progress(0)
             status_text = st.empty()
 
@@ -128,12 +128,12 @@ if "boot_done" not in st.session_state:
     run_splash_screen()
     st.session_state.boot_done = True
 
-st.caption("جامعة بدر في القاهرة (BUC) • كلية الهندسة والتكنولوجيا • مشروع مادة البرمجة ببايثون")
-st.title("تطبيق دوال بايثون — مشروع جامعي (BUC)")
+st.caption("Badr University in Cairo (BUC) • Faculty of Engineering and Technology • Python Programming Course Project")
+st.title("Python Functions App — University Project (BUC)")
 
 theme_choice = st.radio(
-    "اختر مظهر الموقع (Theme):",
-    ["تلقائي (Default)", "Dark Mode", "Light Mode"],
+    "Select Theme:",
+    ["Default", "Dark Mode", "Light Mode"],
     horizontal=True,
     key="theme_selector",
 )
@@ -141,27 +141,27 @@ apply_theme(theme_choice)
 
 st.markdown("---")
 
-# 1. حساب إجمالي الطلب مع رسوم التوصيل
-st.header("1. إجمالي الطلب")
-price = st.number_input("سعر المنتج", value=200.0, step=10.0)
-fee = st.number_input("رسوم التوصيل (الافتراضي 30)", value=30.0, step=5.0)
+# 1. Order Total with Shipping Fee
+st.header("1. Order Total")
+price = st.number_input("Product Price", value=200.0, step=10.0)
+fee = st.number_input("Shipping Fee (Default 30)", value=30.0, step=5.0)
 
-if st.button("احسب الإجمالي"):
-    st.success(f"الإجمالي: {price + fee}")
-
-st.divider()
-
-# 2. حساب الخصم (20%)
-st.header("2. حساب الخصم")
-disc_price = st.number_input("السعر قبل الخصم (20%)", value=100.0, step=10.0)
-
-if st.button("احسب الخصم"):
-    st.info(f"السعر بعد الخصم: {disc_price * 0.8}")
+if st.button("Calculate Total"):
+    st.success(f"Total: {price + fee}")
 
 st.divider()
 
-# 3. فحص العدد الأولي
-st.header("3. فحص العدد الأولي")
+# 2. Discount Calculation (20%)
+st.header("2. Discount Calculation")
+disc_price = st.number_input("Price Before Discount (20%)", value=100.0, step=10.0)
+
+if st.button("Calculate Discount"):
+    st.info(f"Price After Discount: {disc_price * 0.8}")
+
+st.divider()
+
+# 3. Prime Number Check
+st.header("3. Prime Number Check")
 
 
 def is_prime(n):
@@ -180,46 +180,46 @@ def is_prime(n):
     return True
 
 
-num_check = st.number_input("رقم لفحص هل هو أولي", value=29, step=1)
+num_check = st.number_input("Number to Check If Prime", value=29, step=1)
 
-if st.button("فحص العدد الأولي"):
-    st.write("هل هو عدد أولي؟", is_prime(num_check))
+if st.button("Check Prime"):
+    st.write("Is it a prime number?", is_prime(num_check))
 
 st.divider()
 
-# 4. حساب المتوسط وخط الأنابيب
-st.header("4. المتوسط وخط الأنابيب")
-avg_input = st.text_input("أرقام لحساب المتوسط (افصل بينهم بفاصلة)", value="1, 2, 3, 4, 5")
+# 4. Average & Pipeline
+st.header("4. Average & Pipeline")
+avg_input = st.text_input("Numbers to Average (comma-separated)", value="1, 2, 3, 4, 5")
 
-if st.button("احسب المتوسط"):
+if st.button("Calculate Average"):
     nums = [float(x.strip()) for x in avg_input.split(",") if x.strip()]
     avg_val = sum(nums) / len(nums) if nums else 0
-    st.success(f"المتوسط: {avg_val}")
+    st.success(f"Average: {avg_val}")
 
-pipe_num = st.number_input("رقم لخط الأنابيب (×2 ثم +5)", value=4, step=1)
+pipe_num = st.number_input("Pipeline Input (×2 then +5)", value=4, step=1)
 
-if st.button("شغّل خط الأنابيب"):
+if st.button("Run Pipeline"):
     step1 = pipe_num * 2
     step2 = step1 + 5
-    st.write(f"الخطوة الأولى (×2): {step1} | النتيجة النهائية (+5): {step2}")
+    st.write(f"Step 1 (×2): {step1} | Final Result (+5): {step2}")
 
 st.divider()
 
-# 5. الأعداد الأولية في نطاق مع حد
-st.header("5. الأعداد الأولية في نطاق")
-start_n = st.number_input("بداية النطاق", value=10, step=1)
-end_n = st.number_input("نهاية النطاق", value=100, step=1)
-limit_n = st.number_input("الحد الأقصى للأعداد الأولية", value=5, min_value=0, step=1)
+# 5. Prime Numbers in Range with Limit
+st.header("5. Prime Numbers in Range")
+start_n = st.number_input("Start of Range", value=10, step=1)
+end_n = st.number_input("End of Range", value=100, step=1)
+limit_n = st.number_input("Max Number of Primes", value=5, min_value=0, step=1)
 
-if st.button("هات الأعداد الأولية في النطاق"):
+if st.button("Get Primes in Range"):
     primes_in_range = [x for x in range(int(start_n), int(end_n) + 1) if is_prime(x)]
-    st.write("كل الأعداد الأولية في النطاق:", primes_in_range)
-    st.success(f"أول {int(limit_n)} أعداد أولية: {primes_in_range[:int(limit_n)]}")
+    st.write("All Primes in Range:", primes_in_range)
+    st.success(f"First {int(limit_n)} Primes: {primes_in_range[:int(limit_n)]}")
 
 st.divider()
 
-# 6. رسم الدوال الرياضية (x^2, x^3, sqrt(x), ...)
-st.header("6. رسم الدوال الرياضية")
+# 6. Math Functions Graphing (x^2, x^3, sqrt(x), ...)
+st.header("6. Math Functions Graphing")
 
 
 def evaluate_math_function(func_name, x_min, x_max, points=200):
@@ -227,72 +227,72 @@ def evaluate_math_function(func_name, x_min, x_max, points=200):
     data = {}
     for i in range(points + 1):
         x = round(x_min + i * step, 3)
-        if func_name == "تربيعية: f(x) = x²":
+        if func_name == "Quadratic: f(x) = x²":
             data[x] = x ** 2
-        elif func_name == "تكعيبية: f(x) = x³":
+        elif func_name == "Cubic: f(x) = x³":
             data[x] = x ** 3
-        elif func_name == "جذر تربيعي: f(x) = √x":
+        elif func_name == "Square Root: f(x) = √x":
             if x >= 0:
                 data[x] = math.sqrt(x)
-        elif func_name == "خطية: f(x) = 2x + 1":
+        elif func_name == "Linear: f(x) = 2x + 1":
             data[x] = 2 * x + 1
-        elif func_name == "جيبية: f(x) = sin(x)":
+        elif func_name == "Sine: f(x) = sin(x)":
             data[x] = math.sin(x)
     return data
 
 
 selected_func = st.selectbox(
-    "اختر الدالة لرسمها",
+    "Select Function to Plot",
     [
-        "تربيعية: f(x) = x²",
-        "تكعيبية: f(x) = x³",
-        "جذر تربيعي: f(x) = √x",
-        "خطية: f(x) = 2x + 1",
-        "جيبية: f(x) = sin(x)",
+        "Quadratic: f(x) = x²",
+        "Cubic: f(x) = x³",
+        "Square Root: f(x) = √x",
+        "Linear: f(x) = 2x + 1",
+        "Sine: f(x) = sin(x)",
     ],
 )
 
 col1, col2 = st.columns(2)
 with col1:
-    x_start = st.number_input("من x =", value=-10.0, step=1.0)
+    x_start = st.number_input("From x =", value=-10.0, step=1.0)
 with col2:
-    x_end = st.number_input("إلى x =", value=10.0, step=1.0)
+    x_end = st.number_input("To x =", value=10.0, step=1.0)
 
 if x_start >= x_end:
-    st.warning("خلي قيمة البداية أصغر من قيمة النهاية عشان الدالة تترسم.")
-elif selected_func == "جذر تربيعي: f(x) = √x" and x_end < 0:
-    st.warning("الجذر التربيعي بيشتغل للأرقام الموجبة فقط، خلي النهاية أكبر من أو تساوي 0.")
+    st.warning("Set start value smaller than end value so the chart can be plotted.")
+elif selected_func == "Square Root: f(x) = √x" and x_end < 0:
+    st.warning("Square root works for non-negative numbers only; set end value >= 0.")
 else:
     chart_data = evaluate_math_function(selected_func, x_start, x_end)
     st.line_chart(chart_data)
 
 st.divider()
 
-# 7. متجر المنتجات والخصومات وتوصيل المحافظات
-st.header("7. متجر المنتجات والخصومات والتوصيل")
+# 7. Store Checkout, Discounts & Governorate Shipping
+st.header("7. Store Checkout, Discounts & Shipping")
 
 PRODUCTS = {
-    "سماعة لاسلكية": 850.0,
-    "كيبورد ميكانيكي": 1450.0,
-    "ماوس قيمنق": 650.0,
-    "حامل لابتوب": 400.0,
-    "باور بانك 20000mAh": 1100.0,
+    "Wireless Headphones": 850.0,
+    "Mechanical Keyboard": 1450.0,
+    "Gaming Mouse": 650.0,
+    "Laptop Stand": 400.0,
+    "Power Bank 20000mAh": 1100.0,
 }
 
 GOVERNORATES = {
-    "القاهرة": 40.0,
-    "الجيزة": 45.0,
-    "الشرقية": 60.0,
-    "الإسكندرية": 70.0,
-    "الدقهلية": 75.0,
-    "محافظات أخرى": 90.0,
+    "Cairo": 40.0,
+    "Giza": 45.0,
+    "Sharqia": 60.0,
+    "Alexandria": 70.0,
+    "Dakahlia": 75.0,
+    "Other Governorates": 90.0,
 }
 
 DISCOUNTS = {
-    "بدون خصم (0%)": 0.0,
-    "عرض الترحيب (10%)": 0.10,
-    "خصم الطالب (15%)": 0.15,
-    "عرض نهاية الأسبوع (25%)": 0.25,
+    "No Discount (0%)": 0.0,
+    "Welcome Offer (10%)": 0.10,
+    "Student Discount (15%)": 0.15,
+    "Weekend Deal (25%)": 0.25,
 }
 
 
@@ -320,29 +320,29 @@ def checkout_pipeline(unit_price, qty, discount_rate, shipping_fee):
 
 c1, c2 = st.columns(2)
 with c1:
-    chosen_product = st.selectbox("اختر المنتج", list(PRODUCTS.keys()))
-    qty = st.number_input("الكمية", value=1, min_value=1, step=1)
+    chosen_product = st.selectbox("Select Product", list(PRODUCTS.keys()))
+    qty = st.number_input("Quantity", value=1, min_value=1, step=1)
 with c2:
-    chosen_gov = st.selectbox("اختر المحافظة", list(GOVERNORATES.keys()))
-    chosen_discount = st.selectbox("اختر الخصم المتاح", list(DISCOUNTS.keys()))
+    chosen_gov = st.selectbox("Select Governorate", list(GOVERNORATES.keys()))
+    chosen_discount = st.selectbox("Select Available Discount", list(DISCOUNTS.keys()))
 
 unit_price = PRODUCTS[chosen_product]
 shipping_fee = GOVERNORATES[chosen_gov]
 discount_rate = DISCOUNTS[chosen_discount]
 
-st.caption(f"سعر الوحدة: {unit_price} | توصيل {chosen_gov}: {shipping_fee}")
+st.caption(f"Unit Price: {unit_price} | Shipping to {chosen_gov}: {shipping_fee}")
 
-if st.button("إتمام الحساب"):
+if st.button("Calculate Checkout"):
     summary = checkout_pipeline(unit_price, qty, discount_rate, shipping_fee)
-    st.write(f"إجمالي المنتجات قبل الخصم: **{summary['subtotal']}**")
-    st.write(f"قيمة الخصم: **-{summary['discount_value']}** (السعر بعد الخصم: **{summary['after_discount']}**)")
-    st.write(f"مصاريف التوصيل ({chosen_gov}): **+{summary['shipping_fee']}**")
-    st.success(f"الإجمالي النهائي المطلوب: {summary['final_total']}")
+    st.write(f"Items Subtotal: **{summary['subtotal']}**")
+    st.write(f"Discount Value: **-{summary['discount_value']}** (After Discount: **{summary['after_discount']}**)")
+    st.write(f"Shipping Fee ({chosen_gov}): **+{summary['shipping_fee']}**")
+    st.success(f"Final Total Due: {summary['final_total']}")
 
 st.divider()
 
-# 8. دوال الحدوديات والجذور والأقواس و ln والزوايا
-st.header("8. دوال الحدوديات والجذور والأقواس و ln والزوايا")
+# 8. Polynomials, Roots, Parentheses, ln & Angles
+st.header("8. Polynomials, Roots, Parentheses, ln & Angles")
 
 
 def polynomial_quadratic(a, b, c, x):
@@ -352,9 +352,9 @@ def polynomial_quadratic(a, b, c, x):
 def nth_root(value, n):
     n = int(n)
     if n == 0:
-        raise ValueError("رتبة الجذر لا يمكن أن تساوي صفر")
+        raise ValueError("Root degree cannot be zero")
     if value < 0 and n % 2 == 0:
-        raise ValueError("لا يوجد جذر زوجي حقيقي لعدد سالب")
+        raise ValueError("No real even root for a negative number")
     if value < 0:
         return round(-((-value) ** (1 / n)), 4)
     return round(value ** (1 / n), 4)
@@ -363,15 +363,15 @@ def nth_root(value, n):
 def eval_expression(expr):
     cleaned = expr.replace("^", "**").strip()
     if not cleaned:
-        raise ValueError("اكتب تعبيراً رياضياً")
+        raise ValueError("Please enter a mathematical expression")
     if not re.fullmatch(r"[0-9+\-*/().\s*]+", cleaned):
-        raise ValueError("مسموح فقط بالأرقام والأقواس والعمليات (+ - * / **)")
+        raise ValueError("Only numbers, parentheses, and operators (+ - * / **) are allowed")
     return round(float(eval(cleaned, {"__builtins__": {}}, {})), 4)
 
 
 def natural_ln(x):
     if x <= 0:
-        raise ValueError("اللوغاريتم الطبيعي ln(x) معرف للأرقام الأكبر من 0 فقط")
+        raise ValueError("Natural log ln(x) is defined for x > 0 only")
     return round(math.log(x), 4)
 
 
@@ -380,50 +380,50 @@ def trig_from_angle(angle, unit="degrees"):
     sin_val = round(math.sin(rad), 4)
     cos_val = round(math.cos(rad), 4)
     if abs(math.cos(rad)) < 1e-12:
-        tan_val = "غير معرف (∞)"
+        tan_val = "Undefined (∞)"
     else:
         tan_val = round(math.tan(rad), 4)
     return sin_val, cos_val, tan_val
 
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "حدودية ax²+bx+c",
-    "الجذور (ⁿ√x)",
-    "الأقواس (...)",
+    "Polynomial ax²+bx+c",
+    "Roots (ⁿ√x)",
+    "Parentheses (...)",
     "ln(x)",
-    "الزوايا (sin/cos/tan)",
+    "Angles (sin/cos/tan)",
 ])
 
 with tab1:
     p1, p2, p3, p4 = st.columns(4)
-    a_val = p1.number_input("معامل x² (a)", value=1.0, step=1.0)
-    b_val = p2.number_input("معامل x (b)", value=2.0, step=1.0)
-    c_val = p3.number_input("الحد الثابت (c)", value=1.0, step=1.0)
-    x_poly = p4.number_input("قيمة x", value=3.0, step=1.0)
-    if st.button("احسب الحدودية"):
+    a_val = p1.number_input("Coefficient x² (a)", value=1.0, step=1.0)
+    b_val = p2.number_input("Coefficient x (b)", value=2.0, step=1.0)
+    c_val = p3.number_input("Constant (c)", value=1.0, step=1.0)
+    x_poly = p4.number_input("Value of x", value=3.0, step=1.0)
+    if st.button("Evaluate Polynomial"):
         st.success(f"P({x_poly}) = {polynomial_quadratic(a_val, b_val, c_val, x_poly)}")
 
 with tab2:
     r1, r2 = st.columns(2)
-    root_num = r1.number_input("العدد داخل الجذر", value=27.0, step=1.0)
-    root_deg = r2.number_input("رتبة الجذر (مثلاً 2 للتربيعي، 3 للتكعيبي)", value=3, step=1)
-    if st.button("احسب الجذر"):
+    root_num = r1.number_input("Number Inside Root", value=27.0, step=1.0)
+    root_deg = r2.number_input("Root Degree (e.g., 2 for square, 3 for cube)", value=3, step=1)
+    if st.button("Calculate Root"):
         try:
-            st.success(f"النتيجة: {nth_root(root_num, root_deg)}")
+            st.success(f"Result: {nth_root(root_num, root_deg)}")
         except ValueError as err:
             st.error(str(err))
 
 with tab3:
-    expr_input = st.text_input("اكتب تعبيراً بأقواس", value="(10 + 5) * (8 - 3) / 2")
-    if st.button("احسب الأقواس"):
+    expr_input = st.text_input("Enter an Expression with Parentheses", value="(10 + 5) * (8 - 3) / 2")
+    if st.button("Evaluate Expression"):
         try:
-            st.success(f"الناتج: {eval_expression(expr_input)}")
+            st.success(f"Result: {eval_expression(expr_input)}")
         except Exception as err:
             st.error(str(err))
 
 with tab4:
-    ln_input = st.number_input("قيمة x لحساب ln(x)", value=2.7183, step=0.5)
-    if st.button("احسب ln"):
+    ln_input = st.number_input("Value of x for ln(x)", value=2.7183, step=0.5)
+    if st.button("Calculate ln"):
         try:
             st.success(f"ln({ln_input}) = {natural_ln(ln_input)}")
         except ValueError as err:
@@ -431,13 +431,14 @@ with tab4:
 
 with tab5:
     ang1, ang2 = st.columns(2)
-    angle_val = ang1.number_input("قيمة الزاوية", value=60.0, step=15.0)
-    angle_unit = ang2.selectbox("وحدة الزاوية", ["degrees", "radians"])
-    if st.button("احسب الدوال المثلثية"):
+    angle_val = ang1.number_input("Angle Value", value=60.0, step=15.0)
+    angle_unit = ang2.selectbox("Angle Unit", ["degrees", "radians"])
+    if st.button("Calculate Trig Functions"):
         s_v, c_v, t_v = trig_from_angle(angle_val, angle_unit)
         st.write(f"**sin:** {s_v} | **cos:** {c_v} | **tan:** {t_v}")
 
-# --- دوال إضافية متقدمة في الكود ---
+
+# --- Additional Helper & Utility Functions ---
 def calculate_invoice(*items, tax_rate=0.14, discount=0.0, **extras):
     subtotal = sum(items)
     after_discount = subtotal * (1 - discount)
@@ -456,7 +457,7 @@ def calculate_invoice(*items, tax_rate=0.14, discount=0.0, **extras):
 @lru_cache(maxsize=None)
 def fast_fibonacci(n):
     if n < 0:
-        raise ValueError("الرقم يجب أن يكون أكبر من أو يساوي 0")
+        raise ValueError("Number must be >= 0")
     if n in (0, 1):
         return n
     return fast_fibonacci(n - 1) + fast_fibonacci(n - 2)
@@ -488,7 +489,7 @@ def slow_sum_squares(limit):
 
 def calculate_installment(total_amount, months, annual_interest_rate=0.0):
     if months <= 0:
-        raise ValueError("عدد الأشهر يجب أن يكون أكبر من 0")
+        raise ValueError("Number of months must be greater than 0")
     if annual_interest_rate == 0:
         monthly = total_amount / months
         return round(monthly, 2), round(total_amount, 2)
@@ -504,10 +505,10 @@ def check_password_strength(password):
     has_symbol = any(c in string.punctuation for c in password)
     score = sum([len(password) >= 8, has_upper, has_lower, has_digit, has_symbol])
     if score >= 4:
-        return "قوية جداً"
+        return "Very Strong"
     if score == 3:
-        return "متوسطة"
-    return "ضعيفة"
+        return "Medium"
+    return "Weak"
 
 
 def convert_temperature(value, scale="C_to_F"):
@@ -517,7 +518,7 @@ def convert_temperature(value, scale="C_to_F"):
         return round((value - 32) * 5 / 9, 2)
     if scale == "C_to_K":
         return round(value + 273.15, 2)
-    raise ValueError("وحدة تحويل غير مدعومة")
+    raise ValueError("Unsupported temperature scale")
 
 
 def generate_promo_code(prefix="BUC", length=6):
