@@ -1,3 +1,6 @@
+import math
+import time
+from functools import lru_cache
 import streamlit as st
 
 st.set_page_config(page_title="تطبيق دوال بايثون", layout="wide")
@@ -76,11 +79,56 @@ if st.button("هات الأعداد الأولية في النطاق"):
     primes_in_range = [x for x in range(int(start_n), int(end_n) + 1) if is_prime(x)]
     st.write("كل الأعداد الأولية في النطاق:", primes_in_range)
     st.success(f"أول {int(limit_n)} أعداد أولية: {primes_in_range[:int(limit_n)]}")
-from functools import lru_cache
-import time
 
+st.divider()
 
-# 1. دالة متغيرة المعاملات (*args و **kwargs) لحساب فاتورة بخصم وضريبة
+# 6. رسم الدوال الرياضية (x^2, x^3, sqrt(x), ...)
+st.header("6. رسم الدوال الرياضية")
+
+def evaluate_math_function(func_name, x_min, x_max, points=200):
+    step = (x_max - x_min) / points
+    data = {}
+    for i in range(points + 1):
+        x = round(x_min + i * step, 3)
+        if func_name == "تربيعية: f(x) = x²":
+            data[x] = x ** 2
+        elif func_name == "تكعيبية: f(x) = x³":
+            data[x] = x ** 3
+        elif func_name == "جذر تربيعي: f(x) = √x":
+            if x >= 0:
+                data[x] = math.sqrt(x)
+        elif func_name == "خطية: f(x) = 2x + 1":
+            data[x] = 2 * x + 1
+        elif func_name == "جيبية: f(x) = sin(x)":
+            data[x] = math.sin(x)
+    return data
+
+selected_func = st.selectbox(
+    "اختر الدالة لرسمها",
+    [
+        "تربيعية: f(x) = x²",
+        "تكعيبية: f(x) = x³",
+        "جذر تربيعي: f(x) = √x",
+        "خطية: f(x) = 2x + 1",
+        "جيبية: f(x) = sin(x)",
+    ],
+)
+
+col1, col2 = st.columns(2)
+with col1:
+    x_start = st.number_input("من x =", value=-10.0, step=1.0)
+with col2:
+    x_end = st.number_input("إلى x =", value=10.0, step=1.0)
+
+if x_start >= x_end:
+    st.warning("خلي قيمة البداية أصغر من قيمة النهاية عشان الدالة تترسم.")
+elif selected_func == "جذر تربيعي: f(x) = √x" and x_end < 0:
+    st.warning("الجذر التربيعي بيشتغل للأرقام الموجبة فقط، خلي النهاية أكبر من أو تساوي 0.")
+else:
+    chart_data = evaluate_math_function(selected_func, x_start, x_end)
+    st.line_chart(chart_data)
+
+# --- دوال إضافية متقدمة في الكود ---
 def calculate_invoice(*items, tax_rate=0.14, discount=0.0, **extras):
     subtotal = sum(items)
     after_discount = subtotal * (1 - discount)
@@ -95,8 +143,6 @@ def calculate_invoice(*items, tax_rate=0.14, discount=0.0, **extras):
         "grand_total": round(grand_total, 2),
     }
 
-
-# 2. دالة عودية (Recursion) مع ذاكرة (lru_cache) لحساب فيبوناتشي بسرعة
 @lru_cache(maxsize=None)
 def fast_fibonacci(n):
     if n < 0:
@@ -105,20 +151,14 @@ def fast_fibonacci(n):
         return n
     return fast_fibonacci(n - 1) + fast_fibonacci(n - 2)
 
-
-# 3. Closure: دالة تولّد دوال خصم مخصصة بنسبة ثابتة
 def make_discount_fn(percent):
     def apply(amount):
         return round(amount * (1 - percent / 100), 2)
     return apply
 
-
-# 4. Higher-Order Function: تمرير دالة كمعامل لتطبيق فلترة وتحويل على قائمة
 def transform_and_filter(items, predicate_fn, transform_fn):
     return [transform_fn(x) for x in items if predicate_fn(x)]
 
-
-# 5. Decorator: قياس زمن تنفيذ أي دالة بالمللي ثانية
 def measure_time(func):
     def wrapper(*args, **kwargs):
         start = time.perf_counter()
@@ -127,44 +167,6 @@ def measure_time(func):
         return result, round(elapsed_ms, 4)
     return wrapper
 
-
 @measure_time
 def slow_sum_squares(limit):
     return sum(i * i for i in range(limit))
-
-
-# --- أمثلة تشغيل جاهزة للتجربة ---
-print("Invoice:", calculate_invoice(150, 250, 100, tax_rate=0.14, discount=0.10, shipping=25))
-print("Fibonacci(35):", fast_fibonacci(35))
-
-discount_15 = make_discount_fn(15)
-print("Discount 15% on 400:", discount_15(400))
-
-filtered_even_squared = transform_and_filter(
-    [1, 2, 3, 4, 5, 6],
-    lambda x: x % 2 == 0,
-    lambda x: x ** 2,
-)
-print("Even squared:", filtered_even_squared)
-
-total_sq, elapsed = slow_sum_squares(100000)
-print(f"Sum of squares: {total_sq} | Time: {elapsed} ms")
-import time
-
-
-def measure_time(func):
-    def wrapper(*args, **kwargs):
-        start = time.perf_counter()
-        result = func(*args, **kwargs)
-        elapsed_ms = (time.perf_counter() - start) * 1000
-        return result, round(elapsed_ms, 4)
-    return wrapper
-
-
-@measure_time
-def slow_sum_squares(limit):
-    return sum(i * i for i in range(limit))
-
-
-total_sq, elapsed = slow_sum_squares(100000)
-print(f"Sum of squares: {total_sq} | Time: {elapsed} ms")
