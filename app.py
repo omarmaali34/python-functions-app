@@ -1,4 +1,7 @@
 import math
+import random
+import re
+import string
 import time
 from functools import lru_cache
 import streamlit as st
@@ -36,7 +39,6 @@ def run_splash_screen():
     placeholder.empty()
 
 
-# تشغيل شاشة التحميل مرة واحدة عند بدء الجلسة أو التحديث
 if "boot_done" not in st.session_state:
     run_splash_screen()
     st.session_state.boot_done = True
@@ -67,6 +69,7 @@ st.divider()
 # 3. فحص العدد الأولي
 st.header("3. فحص العدد الأولي")
 
+
 def is_prime(n):
     n = int(n)
     if n <= 1:
@@ -81,6 +84,7 @@ def is_prime(n):
             return False
         i += 6
     return True
+
 
 num_check = st.number_input("رقم لفحص هل هو أولي", value=29, step=1)
 
@@ -123,6 +127,7 @@ st.divider()
 # 6. رسم الدوال الرياضية (x^2, x^3, sqrt(x), ...)
 st.header("6. رسم الدوال الرياضية")
 
+
 def evaluate_math_function(func_name, x_min, x_max, points=200):
     step = (x_max - x_min) / points
     data = {}
@@ -140,6 +145,7 @@ def evaluate_math_function(func_name, x_min, x_max, points=200):
         elif func_name == "جيبية: f(x) = sin(x)":
             data[x] = math.sin(x)
     return data
+
 
 selected_func = st.selectbox(
     "اختر الدالة لرسمها",
@@ -195,12 +201,15 @@ DISCOUNTS = {
     "عرض نهاية الأسبوع (25%)": 0.25,
 }
 
+
 def calc_subtotal(unit_price, qty):
     return unit_price * qty
+
 
 def apply_promo_discount(amount, discount_rate):
     discount_value = amount * discount_rate
     return amount - discount_value, discount_value
+
 
 def checkout_pipeline(unit_price, qty, discount_rate, shipping_fee):
     subtotal = calc_subtotal(unit_price, qty)
@@ -213,6 +222,7 @@ def checkout_pipeline(unit_price, qty, discount_rate, shipping_fee):
         "shipping_fee": round(shipping_fee, 2),
         "final_total": round(final_total, 2),
     }
+
 
 c1, c2 = st.columns(2)
 with c1:
@@ -235,6 +245,104 @@ if st.button("إتمام الحساب"):
     st.write(f"مصاريف التوصيل ({chosen_gov}): **+{summary['shipping_fee']}**")
     st.success(f"الإجمالي النهائي المطلوب: {summary['final_total']}")
 
+st.divider()
+
+# 8. دوال الحدوديات والجذور والأقواس و ln والزوايا
+st.header("8. دوال الحدوديات والجذور والأقواس و ln والزوايا")
+
+
+def polynomial_quadratic(a, b, c, x):
+    return round(a * (x ** 2) + b * x + c, 4)
+
+
+def nth_root(value, n):
+    n = int(n)
+    if n == 0:
+        raise ValueError("رتبة الجذر لا يمكن أن تساوي صفر")
+    if value < 0 and n % 2 == 0:
+        raise ValueError("لا يوجد جذر زوجي حقيقي لعدد سالب")
+    if value < 0:
+        return round(-((-value) ** (1 / n)), 4)
+    return round(value ** (1 / n), 4)
+
+
+def eval_expression(expr):
+    cleaned = expr.replace("^", "**").strip()
+    if not cleaned:
+        raise ValueError("اكتب تعبيراً رياضياً")
+    if not re.fullmatch(r"[0-9+\-*/().\s*]+", cleaned):
+        raise ValueError("مسموح فقط بالأرقام والأقواس والعمليات (+ - * / **)")
+    return round(float(eval(cleaned, {"__builtins__": {}}, {})), 4)
+
+
+def natural_ln(x):
+    if x <= 0:
+        raise ValueError("اللوغاريتم الطبيعي ln(x) معرف للأرقام الأكبر من 0 فقط")
+    return round(math.log(x), 4)
+
+
+def trig_from_angle(angle, unit="degrees"):
+    rad = math.radians(angle) if unit == "degrees" else angle
+    sin_val = round(math.sin(rad), 4)
+    cos_val = round(math.cos(rad), 4)
+    if abs(math.cos(rad)) < 1e-12:
+        tan_val = "غير معرف (∞)"
+    else:
+        tan_val = round(math.tan(rad), 4)
+    return sin_val, cos_val, tan_val
+
+
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    "حدودية ax²+bx+c",
+    "الجذور (ⁿ√x)",
+    "الأقواس (...)",
+    "ln(x)",
+    "الزوايا (sin/cos/tan)",
+])
+
+with tab1:
+    p1, p2, p3, p4 = st.columns(4)
+    a_val = p1.number_input("معامل x² (a)", value=1.0, step=1.0)
+    b_val = p2.number_input("معامل x (b)", value=2.0, step=1.0)
+    c_val = p3.number_input("الحد الثابت (c)", value=1.0, step=1.0)
+    x_poly = p4.number_input("قيمة x", value=3.0, step=1.0)
+    if st.button("احسب الحدودية"):
+        st.success(f"P({x_poly}) = {polynomial_quadratic(a_val, b_val, c_val, x_poly)}")
+
+with tab2:
+    r1, r2 = st.columns(2)
+    root_num = r1.number_input("العدد داخل الجذر", value=27.0, step=1.0)
+    root_deg = r2.number_input("رتبة الجذر (مثلاً 2 للتربيعي، 3 للتكعيبي)", value=3, step=1)
+    if st.button("احسب الجذر"):
+        try:
+            st.success(f"النتيجة: {nth_root(root_num, root_deg)}")
+        except ValueError as err:
+            st.error(str(err))
+
+with tab3:
+    expr_input = st.text_input("اكتب تعبيراً بأقواس", value="(10 + 5) * (8 - 3) / 2")
+    if st.button("احسب الأقواس"):
+        try:
+            st.success(f"الناتج: {eval_expression(expr_input)}")
+        except Exception as err:
+            st.error(str(err))
+
+with tab4:
+    ln_input = st.number_input("قيمة x لحساب ln(x)", value=2.7183, step=0.5)
+    if st.button("احسب ln"):
+        try:
+            st.success(f"ln({ln_input}) = {natural_ln(ln_input)}")
+        except ValueError as err:
+            st.error(str(err))
+
+with tab5:
+    ang1, ang2 = st.columns(2)
+    angle_val = ang1.number_input("قيمة الزاوية", value=60.0, step=15.0)
+    angle_unit = ang2.selectbox("وحدة الزاوية", ["degrees", "radians"])
+    if st.button("احسب الدوال المثلثية"):
+        s_v, c_v, t_v = trig_from_angle(angle_val, angle_unit)
+        st.write(f"**sin:** {s_v} | **cos:** {c_v} | **tan:** {t_v}")
+
 # --- دوال إضافية متقدمة في الكود ---
 def calculate_invoice(*items, tax_rate=0.14, discount=0.0, **extras):
     subtotal = sum(items)
@@ -250,6 +358,7 @@ def calculate_invoice(*items, tax_rate=0.14, discount=0.0, **extras):
         "grand_total": round(grand_total, 2),
     }
 
+
 @lru_cache(maxsize=None)
 def fast_fibonacci(n):
     if n < 0:
@@ -258,13 +367,16 @@ def fast_fibonacci(n):
         return n
     return fast_fibonacci(n - 1) + fast_fibonacci(n - 2)
 
+
 def make_discount_fn(percent):
     def apply(amount):
         return round(amount * (1 - percent / 100), 2)
     return apply
 
+
 def transform_and_filter(items, predicate_fn, transform_fn):
     return [transform_fn(x) for x in items if predicate_fn(x)]
+
 
 def measure_time(func):
     def wrapper(*args, **kwargs):
@@ -274,6 +386,47 @@ def measure_time(func):
         return result, round(elapsed_ms, 4)
     return wrapper
 
+
 @measure_time
 def slow_sum_squares(limit):
     return sum(i * i for i in range(limit))
+
+
+def calculate_installment(total_amount, months, annual_interest_rate=0.0):
+    if months <= 0:
+        raise ValueError("عدد الأشهر يجب أن يكون أكبر من 0")
+    if annual_interest_rate == 0:
+        monthly = total_amount / months
+        return round(monthly, 2), round(total_amount, 2)
+    monthly_rate = (annual_interest_rate / 100) / 12
+    monthly = total_amount * (monthly_rate * (1 + monthly_rate) ** months) / ((1 + monthly_rate) ** months - 1)
+    return round(monthly, 2), round(monthly * months, 2)
+
+
+def check_password_strength(password):
+    has_upper = any(c.isupper() for c in password)
+    has_lower = any(c.islower() for c in password)
+    has_digit = any(c.isdigit() for c in password)
+    has_symbol = any(c in string.punctuation for c in password)
+    score = sum([len(password) >= 8, has_upper, has_lower, has_digit, has_symbol])
+    if score >= 4:
+        return "قوية جداً"
+    if score == 3:
+        return "متوسطة"
+    return "ضعيفة"
+
+
+def convert_temperature(value, scale="C_to_F"):
+    if scale == "C_to_F":
+        return round((value * 9 / 5) + 32, 2)
+    if scale == "F_to_C":
+        return round((value - 32) * 5 / 9, 2)
+    if scale == "C_to_K":
+        return round(value + 273.15, 2)
+    raise ValueError("وحدة تحويل غير مدعومة")
+
+
+def generate_promo_code(prefix="BUC", length=6):
+    chars = string.ascii_uppercase + string.digits
+    code = "".join(random.choices(chars, k=length))
+    return f"{prefix}-{code}"
