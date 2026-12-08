@@ -185,4 +185,37 @@ with c2:
     chosen_discount = st.selectbox("اختر الخصم المتاح", list(DISCOUNTS.keys()))
 
 unit_price = PRODUCTS[chosen_product]
-shipping_fee =
+shipping_fee = GOVERNORATES[chosen_gov]
+discount_rate = DISCOUNTS[chosen_discount]
+
+st.caption(f"سعر الوحدة: {unit_price} | توصيل {chosen_gov}: {shipping_fee}")
+
+if st.button("إتمام الحساب"):
+    summary = checkout_pipeline(unit_price, qty, discount_rate, shipping_fee)
+    st.write(f"إجمالي المنتجات قبل الخصم: **{summary['subtotal']}**")
+    st.write(f"قيمة الخصم: **-{summary['discount_value']}** (السعر بعد الخصم: **{summary['after_discount']}**)")
+    st.write(f"مصاريف التوصيل ({chosen_gov}): **+{summary['shipping_fee']}**")
+    st.success(f"الإجمالي النهائي المطلوب: {summary['final_total']}")
+
+# --- دوال إضافية متقدمة في الكود ---
+def calculate_invoice(*items, tax_rate=0.14, discount=0.0, **extras):
+    subtotal = sum(items)
+    after_discount = subtotal * (1 - discount)
+    tax_amount = after_discount * tax_rate
+    extras_total = sum(extras.values())
+    grand_total = after_discount + tax_amount + extras_total
+    return {
+        "subtotal": round(subtotal, 2),
+        "after_discount": round(after_discount, 2),
+        "tax_amount": round(tax_amount, 2),
+        "extras_total": round(extras_total, 2),
+        "grand_total": round(grand_total, 2),
+    }
+
+@lru_cache(maxsize=None)
+def fast_fibonacci(n):
+    if n < 0:
+        raise ValueError("الرقم يجب أن يكون أكبر من أو يساوي 0")
+    if n in (0, 1):
+        return n
+    return fast_fibonacci(n - 1)
