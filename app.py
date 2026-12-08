@@ -160,9 +160,6 @@ if st.button("Calculate Discount"):
 
 st.divider()
 
-# 3. Prime Number Check
-st.header("3. Prime Number Check")
-
 
 def is_prime(n):
     n = int(n)
@@ -180,33 +177,8 @@ def is_prime(n):
     return True
 
 
-num_check = st.number_input("Number to Check If Prime", value=29, step=1)
-
-if st.button("Check Prime"):
-    st.write("Is it a prime number?", is_prime(num_check))
-
-st.divider()
-
-# 4. Average & Pipeline
-st.header("4. Average & Pipeline")
-avg_input = st.text_input("Numbers to Average (comma-separated)", value="1, 2, 3, 4, 5")
-
-if st.button("Calculate Average"):
-    nums = [float(x.strip()) for x in avg_input.split(",") if x.strip()]
-    avg_val = sum(nums) / len(nums) if nums else 0
-    st.success(f"Average: {avg_val}")
-
-pipe_num = st.number_input("Pipeline Input (×2 then +5)", value=4, step=1)
-
-if st.button("Run Pipeline"):
-    step1 = pipe_num * 2
-    step2 = step1 + 5
-    st.write(f"Step 1 (×2): {step1} | Final Result (+5): {step2}")
-
-st.divider()
-
-# 5. Prime Numbers in Range with Limit
-st.header("5. Prime Numbers in Range")
+# 3. Prime Numbers in Range with Limit
+st.header("3. Prime Numbers in Range")
 start_n = st.number_input("Start of Range", value=10, step=1)
 end_n = st.number_input("End of Range", value=100, step=1)
 limit_n = st.number_input("Max Number of Primes", value=5, min_value=0, step=1)
@@ -218,8 +190,8 @@ if st.button("Get Primes in Range"):
 
 st.divider()
 
-# 6. Math Functions Graphing (x^2, x^3, sqrt(x), ...)
-st.header("6. Math Functions Graphing")
+# 4. Math Functions Graphing (x^2, x^3, sqrt(x), ...)
+st.header("4. Math Functions Graphing")
 
 
 def evaluate_math_function(func_name, x_min, x_max, points=200):
@@ -268,8 +240,8 @@ else:
 
 st.divider()
 
-# 7. Store Checkout, Discounts & Governorate Shipping
-st.header("7. Store Checkout, Discounts & Shipping")
+# 5. Store Checkout, Discounts & Governorate Shipping
+st.header("5. Store Checkout, Discounts & Shipping")
 
 PRODUCTS = {
     "Wireless Headphones": 850.0,
@@ -341,8 +313,8 @@ if st.button("Calculate Checkout"):
 
 st.divider()
 
-# 8. Polynomials, Roots, Parentheses, ln & Angles
-st.header("8. Polynomials, Roots, Parentheses, ln & Angles")
+# 6. Polynomials, Roots, Parentheses, ln & Angles
+st.header("6. Polynomials, Roots, Parentheses, ln & Angles")
 
 
 def polynomial_quadratic(a, b, c, x):
