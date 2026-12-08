@@ -3,9 +3,11 @@ import time
 from functools import lru_cache
 import streamlit as st
 
-st.set_page_config(page_title="تطبيق دوال بايثون", layout="wide")
+st.set_page_config(page_title="مشروع جامعي - BUC | تطبيق دوال بايثون", layout="wide")
 
-st.title("تطبيق دوال بايثون")
+st.caption("جامعة بدر في القاهرة (BUC) • كلية الهندسة والتكنولوجيا • مشروع مادة البرمجة ببايثون")
+st.title("تطبيق دوال بايثون — مشروع جامعي (BUC)")
+st.markdown("---")
 
 # 1. حساب إجمالي الطلب مع رسوم التوصيل
 st.header("1. إجمالي الطلب")
@@ -218,4 +220,24 @@ def fast_fibonacci(n):
         raise ValueError("الرقم يجب أن يكون أكبر من أو يساوي 0")
     if n in (0, 1):
         return n
-    return fast_fibonacci(n - 1)
+    return fast_fibonacci(n - 1) + fast_fibonacci(n - 2)
+
+def make_discount_fn(percent):
+    def apply(amount):
+        return round(amount * (1 - percent / 100), 2)
+    return apply
+
+def transform_and_filter(items, predicate_fn, transform_fn):
+    return [transform_fn(x) for x in items if predicate_fn(x)]
+
+def measure_time(func):
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        result = func(*args, **kwargs)
+        elapsed_ms = (time.perf_counter() - start) * 1000
+        return result, round(elapsed_ms, 4)
+    return wrapper
+
+@measure_time
+def slow_sum_squares(limit):
+    return sum(i * i for i in range(limit))
