@@ -5,6 +5,42 @@ import streamlit as st
 
 st.set_page_config(page_title="مشروع جامعي - BUC | تطبيق دوال بايثون", layout="wide")
 
+
+def run_splash_screen():
+    placeholder = st.empty()
+    steps = [
+        (15, "جاري الاتصال بخادم BUC..."),
+        (40, "جاري تحميل واجهة المشروع الجامعي..."),
+        (70, "جاري تجهيز دوال بايثون والرسوم البيانية..."),
+        (95, "جاري تهيئة المتجر وحاسبة الخصومات..."),
+        (100, "اكتمل التحميل — جاري الدخول..."),
+    ]
+
+    with placeholder.container():
+        st.markdown("<br><br>", unsafe_allow_html=True)
+        _, center, _ = st.columns([1, 2.2, 1])
+        with center:
+            st.caption("جامعة بدر في القاهرة (BUC) • كلية الهندسة والتكنولوجيا")
+            st.markdown("## تطبيق دوال بايثون — مشروع جامعي")
+            st.markdown("### مرحباً بك، جاري تحضير بيئة العمل...")
+            progress_bar = st.progress(0)
+            status_text = st.empty()
+
+            for percent, msg in steps:
+                progress_bar.progress(percent)
+                status_text.write(msg)
+                time.sleep(0.45)
+
+            time.sleep(0.35)
+
+    placeholder.empty()
+
+
+# تشغيل شاشة التحميل مرة واحدة عند بدء الجلسة أو التحديث
+if "boot_done" not in st.session_state:
+    run_splash_screen()
+    st.session_state.boot_done = True
+
 st.caption("جامعة بدر في القاهرة (BUC) • كلية الهندسة والتكنولوجيا • مشروع مادة البرمجة ببايثون")
 st.title("تطبيق دوال بايثون — مشروع جامعي (BUC)")
 st.markdown("---")
