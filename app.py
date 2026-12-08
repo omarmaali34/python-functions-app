@@ -141,25 +141,6 @@ apply_theme(theme_choice)
 
 st.markdown("---")
 
-# 1. Order Total with Shipping Fee
-st.header("1. Order Total")
-price = st.number_input("Product Price", value=200.0, step=10.0)
-fee = st.number_input("Shipping Fee (Default 30)", value=30.0, step=5.0)
-
-if st.button("Calculate Total"):
-    st.success(f"Total: {price + fee}")
-
-st.divider()
-
-# 2. Discount Calculation (20%)
-st.header("2. Discount Calculation")
-disc_price = st.number_input("Price Before Discount (20%)", value=100.0, step=10.0)
-
-if st.button("Calculate Discount"):
-    st.info(f"Price After Discount: {disc_price * 0.8}")
-
-st.divider()
-
 
 def is_prime(n):
     n = int(n)
@@ -177,21 +158,96 @@ def is_prime(n):
     return True
 
 
-# 3. Prime Numbers in Range with Limit
-st.header("3. Prime Numbers in Range")
-start_n = st.number_input("Start of Range", value=10, step=1)
-end_n = st.number_input("End of Range", value=100, step=1)
-limit_n = st.number_input("Max Number of Primes", value=5, min_value=0, step=1)
+# 1. Store Checkout, Discounts & Governorate Shipping
+st.header("1. Store Checkout, Discounts & Shipping")
 
-if st.button("Get Primes in Range"):
-    primes_in_range = [x for x in range(int(start_n), int(end_n) + 1) if is_prime(x)]
-    st.write("All Primes in Range:", primes_in_range)
-    st.success(f"First {int(limit_n)} Primes: {primes_in_range[:int(limit_n)]}")
+PRODUCTS = {
+    "Custom Price": None,
+    "Wireless Headphones": 850.0,
+    "Mechanical Keyboard": 1450.0,
+    "Gaming Mouse": 650.0,
+    "Laptop Stand": 400.0,
+    "Power Bank 20000mAh": 1100.0,
+}
+
+GOVERNORATES = {
+    "Cairo": 40.0,
+    "Giza": 45.0,
+    "Sharqia": 60.0,
+    "Alexandria": 70.0,
+    "Dakahlia": 75.0,
+    "Other Governorates": 90.0,
+    "Custom Shipping Fee": None,
+}
+
+DISCOUNTS = {
+    "No Discount (0%)": 0.0,
+    "Welcome Offer (10%)": 0.10,
+    "Student Discount (15%)": 0.15,
+    "Standard Promo (20%)": 0.20,
+    "Weekend Deal (25%)": 0.25,
+    "Custom Discount (%)": None,
+}
+
+
+def calc_subtotal(unit_price, qty):
+    return unit_price * qty
+
+
+def apply_promo_discount(amount, discount_rate):
+    discount_value = amount * discount_rate
+    return amount - discount_value, discount_value
+
+
+def checkout_pipeline(unit_price, qty, discount_rate, shipping_fee):
+    subtotal = calc_subtotal(unit_price, qty)
+    after_discount, discount_value = apply_promo_discount(subtotal, discount_rate)
+    final_total = after_discount + shipping_fee
+    return {
+        "subtotal": round(subtotal, 2),
+        "discount_value": round(discount_value, 2),
+        "after_discount": round(after_discount, 2),
+        "shipping_fee": round(shipping_fee, 2),
+        "final_total": round(final_total, 2),
+    }
+
+
+c1, c2 = st.columns(2)
+with c1:
+    chosen_product = st.selectbox("Select Product", list(PRODUCTS.keys()))
+    if PRODUCTS[chosen_product] is None:
+        unit_price = st.number_input("Custom Product Price", value=200.0, min_value=0.0, step=10.0)
+    else:
+        unit_price = PRODUCTS[chosen_product]
+    qty = st.number_input("Quantity", value=1, min_value=1, step=1)
+
+with c2:
+    chosen_gov = st.selectbox("Select Governorate", list(GOVERNORATES.keys()))
+    if GOVERNORATES[chosen_gov] is None:
+        shipping_fee = st.number_input("Custom Shipping Fee", value=30.0, min_value=0.0, step=5.0)
+    else:
+        shipping_fee = GOVERNORATES[chosen_gov]
+
+    chosen_discount = st.selectbox("Select Available Discount", list(DISCOUNTS.keys()))
+    if DISCOUNTS[chosen_discount] is None:
+        custom_disc_pct = st.number_input("Custom Discount (%)", value=20.0, min_value=0.0, max_value=100.0, step=5.0)
+        discount_rate = custom_disc_pct / 100.0
+    else:
+        discount_rate = DISCOUNTS[chosen_discount]
+
+st.caption(f"Unit Price: {unit_price} | Shipping ({chosen_gov}): {shipping_fee} | Discount: {round(discount_rate * 100, 2)}%")
+
+if st.button("Calculate Checkout"):
+    summary = checkout_pipeline(unit_price, qty, discount_rate, shipping_fee)
+    st.write(f"Items Subtotal: **{summary['subtotal']}**")
+    st.write(f"Discount Value: **-{summary['discount_value']}** (After Discount: **{summary['after_discount']}**)")
+    st.write(f"Shipping Fee ({chosen_gov}): **+{summary['shipping_fee']}**")
+    st.success(f"Final Total Due: {summary['final_total']}")
 
 st.divider()
 
-# 4. Math Functions Graphing (x^2, x^3, sqrt(x), ...)
-st.header("4. Math Functions Graphing")
+# 2. Math Functions Graphing (x^2, x^3, sqrt(x), ...)
+st.header("2. Math Functions Graphing")
 
 
 def evaluate_math_function(func_name, x_min, x_max, points=200):
@@ -240,81 +296,8 @@ else:
 
 st.divider()
 
-# 5. Store Checkout, Discounts & Governorate Shipping
-st.header("5. Store Checkout, Discounts & Shipping")
-
-PRODUCTS = {
-    "Wireless Headphones": 850.0,
-    "Mechanical Keyboard": 1450.0,
-    "Gaming Mouse": 650.0,
-    "Laptop Stand": 400.0,
-    "Power Bank 20000mAh": 1100.0,
-}
-
-GOVERNORATES = {
-    "Cairo": 40.0,
-    "Giza": 45.0,
-    "Sharqia": 60.0,
-    "Alexandria": 70.0,
-    "Dakahlia": 75.0,
-    "Other Governorates": 90.0,
-}
-
-DISCOUNTS = {
-    "No Discount (0%)": 0.0,
-    "Welcome Offer (10%)": 0.10,
-    "Student Discount (15%)": 0.15,
-    "Weekend Deal (25%)": 0.25,
-}
-
-
-def calc_subtotal(unit_price, qty):
-    return unit_price * qty
-
-
-def apply_promo_discount(amount, discount_rate):
-    discount_value = amount * discount_rate
-    return amount - discount_value, discount_value
-
-
-def checkout_pipeline(unit_price, qty, discount_rate, shipping_fee):
-    subtotal = calc_subtotal(unit_price, qty)
-    after_discount, discount_value = apply_promo_discount(subtotal, discount_rate)
-    final_total = after_discount + shipping_fee
-    return {
-        "subtotal": round(subtotal, 2),
-        "discount_value": round(discount_value, 2),
-        "after_discount": round(after_discount, 2),
-        "shipping_fee": round(shipping_fee, 2),
-        "final_total": round(final_total, 2),
-    }
-
-
-c1, c2 = st.columns(2)
-with c1:
-    chosen_product = st.selectbox("Select Product", list(PRODUCTS.keys()))
-    qty = st.number_input("Quantity", value=1, min_value=1, step=1)
-with c2:
-    chosen_gov = st.selectbox("Select Governorate", list(GOVERNORATES.keys()))
-    chosen_discount = st.selectbox("Select Available Discount", list(DISCOUNTS.keys()))
-
-unit_price = PRODUCTS[chosen_product]
-shipping_fee = GOVERNORATES[chosen_gov]
-discount_rate = DISCOUNTS[chosen_discount]
-
-st.caption(f"Unit Price: {unit_price} | Shipping to {chosen_gov}: {shipping_fee}")
-
-if st.button("Calculate Checkout"):
-    summary = checkout_pipeline(unit_price, qty, discount_rate, shipping_fee)
-    st.write(f"Items Subtotal: **{summary['subtotal']}**")
-    st.write(f"Discount Value: **-{summary['discount_value']}** (After Discount: **{summary['after_discount']}**)")
-    st.write(f"Shipping Fee ({chosen_gov}): **+{summary['shipping_fee']}**")
-    st.success(f"Final Total Due: {summary['final_total']}")
-
-st.divider()
-
-# 6. Polynomials, Roots, Parentheses, ln & Angles
-st.header("6. Polynomials, Roots, Parentheses, ln & Angles")
+# 3. Polynomials, Roots, Parentheses, ln & Angles
+st.header("3. Polynomials, Roots, Parentheses, ln & Angles")
 
 
 def polynomial_quadratic(a, b, c, x):
