@@ -128,45 +128,61 @@ else:
     chart_data = evaluate_math_function(selected_func, x_start, x_end)
     st.line_chart(chart_data)
 
-# --- دوال إضافية متقدمة في الكود ---
-def calculate_invoice(*items, tax_rate=0.14, discount=0.0, **extras):
-    subtotal = sum(items)
-    after_discount = subtotal * (1 - discount)
-    tax_amount = after_discount * tax_rate
-    extras_total = sum(extras.values())
-    grand_total = after_discount + tax_amount + extras_total
+st.divider()
+
+# 7. متجر المنتجات والخصومات وتوصيل المحافظات
+st.header("7. متجر المنتجات والخصومات والتوصيل")
+
+PRODUCTS = {
+    "سماعة لاسلكية": 850.0,
+    "كيبورد ميكانيكي": 1450.0,
+    "ماوس قيمنق": 650.0,
+    "حامل لابتوب": 400.0,
+    "باور بانك 20000mAh": 1100.0,
+}
+
+GOVERNORATES = {
+    "القاهرة": 40.0,
+    "الجيزة": 45.0,
+    "الشرقية": 60.0,
+    "الإسكندرية": 70.0,
+    "الدقهلية": 75.0,
+    "محافظات أخرى": 90.0,
+}
+
+DISCOUNTS = {
+    "بدون خصم (0%)": 0.0,
+    "عرض الترحيب (10%)": 0.10,
+    "خصم الطالب (15%)": 0.15,
+    "عرض نهاية الأسبوع (25%)": 0.25,
+}
+
+def calc_subtotal(unit_price, qty):
+    return unit_price * qty
+
+def apply_promo_discount(amount, discount_rate):
+    discount_value = amount * discount_rate
+    return amount - discount_value, discount_value
+
+def checkout_pipeline(unit_price, qty, discount_rate, shipping_fee):
+    subtotal = calc_subtotal(unit_price, qty)
+    after_discount, discount_value = apply_promo_discount(subtotal, discount_rate)
+    final_total = after_discount + shipping_fee
     return {
         "subtotal": round(subtotal, 2),
+        "discount_value": round(discount_value, 2),
         "after_discount": round(after_discount, 2),
-        "tax_amount": round(tax_amount, 2),
-        "extras_total": round(extras_total, 2),
-        "grand_total": round(grand_total, 2),
+        "shipping_fee": round(shipping_fee, 2),
+        "final_total": round(final_total, 2),
     }
 
-@lru_cache(maxsize=None)
-def fast_fibonacci(n):
-    if n < 0:
-        raise ValueError("الرقم يجب أن يكون أكبر من أو يساوي 0")
-    if n in (0, 1):
-        return n
-    return fast_fibonacci(n - 1) + fast_fibonacci(n - 2)
+c1, c2 = st.columns(2)
+with c1:
+    chosen_product = st.selectbox("اختر المنتج", list(PRODUCTS.keys()))
+    qty = st.number_input("الكمية", value=1, min_value=1, step=1)
+with c2:
+    chosen_gov = st.selectbox("اختر المحافظة", list(GOVERNORATES.keys()))
+    chosen_discount = st.selectbox("اختر الخصم المتاح", list(DISCOUNTS.keys()))
 
-def make_discount_fn(percent):
-    def apply(amount):
-        return round(amount * (1 - percent / 100), 2)
-    return apply
-
-def transform_and_filter(items, predicate_fn, transform_fn):
-    return [transform_fn(x) for x in items if predicate_fn(x)]
-
-def measure_time(func):
-    def wrapper(*args, **kwargs):
-        start = time.perf_counter()
-        result = func(*args, **kwargs)
-        elapsed_ms = (time.perf_counter() - start) * 1000
-        return result, round(elapsed_ms, 4)
-    return wrapper
-
-@measure_time
-def slow_sum_squares(limit):
-    return sum(i * i for i in range(limit))
+unit_price = PRODUCTS[chosen_product]
+shipping_fee =
