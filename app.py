@@ -9,6 +9,91 @@ import streamlit as st
 st.set_page_config(page_title="مشروع جامعي - BUC | تطبيق دوال بايثون", layout="wide")
 
 
+def apply_theme(theme_mode):
+    if theme_mode == "Dark Mode":
+        bg_color = "#0e1117"
+        secondary_bg = "#161b22"
+        text_color = "#f0f6fc"
+        border_color = "#30363d"
+        input_bg = "#1f242d"
+        css = f"""
+        <style>
+            .stApp {{
+                background-color: {bg_color};
+                color: {text_color};
+            }}
+            [data-testid="stHeader"] {{
+                background-color: {bg_color};
+            }}
+            .stMarkdown, .stText, p, span, label, h1, h2, h3, h4, .stCaption {{
+                color: {text_color} !important;
+            }}
+            div[data-baseweb="input"] > div,
+            div[data-baseweb="select"] > div,
+            .stNumberInput input,
+            .stTextInput input {{
+                background-color: {input_bg} !important;
+                color: {text_color} !important;
+                border-color: {border_color} !important;
+            }}
+            .stButton > button {{
+                background-color: {secondary_bg};
+                color: {text_color};
+                border: 1px solid {border_color};
+            }}
+            .stButton > button:hover {{
+                border-color: #58a6ff;
+                color: #58a6ff;
+            }}
+            hr {{
+                border-color: {border_color} !important;
+            }}
+        </style>
+        """
+        st.markdown(css, unsafe_allow_html=True)
+    elif theme_mode == "Light Mode":
+        bg_color = "#ffffff"
+        secondary_bg = "#f4f6f9"
+        text_color = "#111827"
+        border_color = "#d1d5db"
+        input_bg = "#ffffff"
+        css = f"""
+        <style>
+            .stApp {{
+                background-color: {bg_color};
+                color: {text_color};
+            }}
+            [data-testid="stHeader"] {{
+                background-color: {bg_color};
+            }}
+            .stMarkdown, .stText, p, span, label, h1, h2, h3, h4, .stCaption {{
+                color: {text_color} !important;
+            }}
+            div[data-baseweb="input"] > div,
+            div[data-baseweb="select"] > div,
+            .stNumberInput input,
+            .stTextInput input {{
+                background-color: {input_bg} !important;
+                color: {text_color} !important;
+                border-color: {border_color} !important;
+            }}
+            .stButton > button {{
+                background-color: {secondary_bg};
+                color: {text_color};
+                border: 1px solid {border_color};
+            }}
+            .stButton > button:hover {{
+                border-color: #2563eb;
+                color: #2563eb;
+            }}
+            hr {{
+                border-color: {border_color} !important;
+            }}
+        </style>
+        """
+        st.markdown(css, unsafe_allow_html=True)
+
+
 def run_splash_screen():
     placeholder = st.empty()
     steps = [
@@ -45,6 +130,15 @@ if "boot_done" not in st.session_state:
 
 st.caption("جامعة بدر في القاهرة (BUC) • كلية الهندسة والتكنولوجيا • مشروع مادة البرمجة ببايثون")
 st.title("تطبيق دوال بايثون — مشروع جامعي (BUC)")
+
+theme_choice = st.radio(
+    "اختر مظهر الموقع (Theme):",
+    ["تلقائي (Default)", "Dark Mode", "Light Mode"],
+    horizontal=True,
+    key="theme_selector",
+)
+apply_theme(theme_choice)
+
 st.markdown("---")
 
 # 1. حساب إجمالي الطلب مع رسوم التوصيل
